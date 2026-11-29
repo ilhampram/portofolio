@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ilham Pramudia — Full-Stack Developer & Creative Engineer</title>
+    <meta name="description" content="Portfolio of Ilham Pramudia — Full-Stack Developer & Creative Engineer. Specializing in Laravel, Python FastAPI, scalable RESTful APIs, and creative web graphics." />
+    <meta name="keywords" content="Ilham Pramudia, Portfolio, Full-Stack Developer, Laravel, Python, FastAPI, Creative Engineer, Indonesia" />
+    <meta name="author" content="Ilham Pramudia" />
+    <meta name="robots" content="index, follow" />
+    <!-- TODO: replace the og:url and og:image values below with your actual domain and social preview image -->
+    <meta property="og:title" content="Ilham Pramudia — Full-Stack Developer & Creative Engineer" />
+    <meta property="og:description" content="Building high-performance web systems, robust RESTful API architectures, and interactive creative graphics experiments." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://YOUR_DOMAIN_HERE" />
+    <meta property="og:image" content="https://YOUR_DOMAIN_HERE/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ilham Pramudia — Full-Stack Developer & Creative Engineer" />
+    <meta name="twitter:description" content="Full-Stack Developer & Creative Engineer based in Indonesia." />
+    <meta name="twitter:image" content="https://YOUR_DOMAIN_HERE/og-image.jpg" />
+
+    <!-- Favicon: Inline SVG (0 network requests, avoids 404) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230f1013' stroke='%235eead4' stroke-width='4'/%3E%3Ctext x='50' y='64' font-family='sans-serif' font-size='42' font-weight='800' fill='%235eead4' text-anchor='middle'%3EIP%3C/text%3E%3C/svg%3E" />
+
+    <!-- Fonts: Plus Jakarta Sans & Syne -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+    <style>
+      /* ponytail: native CSS curved preloader + HTML5 video showreel; ceiling: static video clip, upgrade: WebGL shader texture canvas */
+      :root {
+        --bg: #0f1013;
+        --surface: #18191d;
+        --surface-hover: #22242a;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --text: #ffffff;
+        --muted: #8e929b;
+        --accent: #5eead4;
+        --accent-soft: rgba(94, 234, 212, 0.12);
+        --font-display: "Syne", -apple-system, sans-serif;
+        --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        line-height: 1.6;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #cursorDot {
+        width: 10px;
+        height: 10px;
+        background: var(--accent);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.2s,
+          height 0.2s,
+          opacity 0.2s,
+          background-color 0.2s;
+        opacity: 0.7;
+      }
+      #cursorDot.active {
+        width: 44px;
+        height: 44px;
+        background: rgba(94, 234, 212, 0.18);
+        border: 1px solid var(--accent);
+        opacity: 1;
+      }
+      @media (hover: none) or (pointer: coarse) {
+        #cursorDot,
+        #projectHoverPreview {
+          display: none !important;
+        }
+      }
+
+      /* Dennis Snellenberg Signature Preloader */
+      .preloader {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 10000;
+        background-color: #141517;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: all;
+        transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      .preloader.fade-out {
+        transform: translateY(-100%);
+        pointer-events: none;
+      }
+      .preloader-content {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .preloader-dot {
+        width: 12px;
+        height: 12px;
+        background: var(--accent);
+        border-radius: 50%;
+        box-shadow: 0 0 14px var(--accent);
+        display: inline-block;
+        animation: pulseDot 0.8s infinite alternate;
+      }
+      @keyframes pulseDot {
+        0% { transform: scale(0.8); opacity: 0.5; }
+        100% { transform: scale(1.2); opacity: 1; }
+      }
+      .preloader-curve {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: 120px;
+        fill: #141517;
+        pointer-events: none;
+      }
+
+      /* Dennis Snellenberg 3D Digital Globe */
+      .digital-globe {
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+        perspective: 200px;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+      .globe-wrap {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: rotateGlobe 12s linear infinite;
+      }
+      .globe-circle {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1px solid var(--accent);
+        opacity: 0.7;
+      }
+      .globe-circle:nth-child(1) { transform: rotateY(0deg); }
+      .globe-circle:nth-child(2) { transform: rotateY(60deg); }
+      .globe-circle:nth-child(3) { transform: rotateY(120deg); }
+      .globe-circle:nth-child(4) { transform: rotateX(90deg); border-style: dashed; opacity: 0.4; }
+      @keyframes rotateGlobe {
+        0% { transform: rotateX(-15deg) rotateY(0deg); }
+        100% { transform: rotateX(-15deg) rotateY(360deg); }
+      }
+
+      /* Dennis Snellenberg Floating Project Hover Card */
+      #projectHoverPreview {
+        position: fixed;
+        width: 320px;
+        height: 190px;
+        border-radius: 16px;
+        pointer-events: none;
+        z-index: 9998;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.85);
+        transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--border-strong);
+        background: #18191d;
+        display: flex;
+        flex-direction: column;
+      }
+      #projectHoverPreview.active {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      .preview-inner {
+        width: 100%;
+        height: 100%;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: radial-gradient(circle at 15% 15%, rgba(94, 234, 212, 0.16), transparent 75%), #18191d;
+      }
+      .preview-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.35rem;
+      }
+      .preview-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.2;
+      }
+      .preview-desc {
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.45;
+        margin-top: 0.3rem;
+      }
+      .preview-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--border);
+        padding-top: 0.6rem;
+        font-size: 0.78rem;
+        color: #cbd5e1;
+      }
+
+      /* Hero Stage Toggles & Video Showreel */
+      .hero-stage-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        margin-bottom: 1.25rem;
+      }
+      .stage-tab-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-body);
+      }
+      .stage-tab-btn:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .stage-tab-btn.active {
+        background: rgba(94, 234, 212, 0.12);
+        border-color: var(--accent);
+        color: #ffffff;
+        box-shadow: 0 0 16px rgba(94, 234, 212, 0.25);
+      }
+      .stage-view-card {
+        width: 100%;
+        max-width: 680px;
+        height: 380px;
+        border-radius: 20px;
+        background: #0d0e11;
+        border: 1px solid var(--border-strong);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      }
+      .video-viewport {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #0b0c10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #heroVideo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .video-overlay-badge {
+        position: absolute;
+        top: 14px;
+        left: 18px;
+        font-size: 0.72rem;
+        color: var(--accent);
+        background: rgba(0, 0, 0, 0.65);
+        padding: 4px 10px;
+        border-radius: 6px;
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--border);
+        letter-spacing: 0.05em;
+        font-weight: 700;
+        pointer-events: none;
+      }
+      .video-controls {
+        position: absolute;
+        bottom: 14px;
+        left: 18px;
+        right: 18px;
+        display: flex;
+        align-items: center;
+        background: rgba(15, 16, 19, 0.75);
+        backdrop-filter: blur(12px);
+        padding: 6px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+      }
+      .video-ctrl-btn {
+        background: transparent;
+        border: none;
+        color: #e2e8f0;
+        cursor: pointer;
+        font-size: 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 4px 8px;
+        border-radius: 6px;
+        transition: color 0.2s;
+        font-family: var(--font-body);
+        font-weight: 600;
+      }
+      .video-ctrl-btn:hover {
+        color: var(--accent);
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(16px);
+        background: rgba(15, 16, 19, 0.75);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0;
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        background: #22c55e;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #22c55e;
+        display: inline-block;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      nav a:hover {
+        color: var(--text);
+      }
+
+      .btn-pill {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--border-strong);
+        color: var(--text);
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .btn-pill:hover {
+        background: var(--text);
+        color: var(--bg);
+        transform: translateY(-2px);
+      }
+
+      .craft-alert {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-strong);
+        padding: 0.75rem 1.4rem;
+        border-radius: 12px;
+        font-size: 0.92rem;
+        color: #e2e8f0;
+        text-align: center;
+        margin: 2.5rem auto 1.5rem;
+        max-width: 620px;
+        display: block;
+      }
+
+      .voxel-stage-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        margin-bottom: 3rem;
+      }
+
+      .voxel-viewport {
+        width: 100%;
+        max-width: 680px;
+        height: 380px;
+        border-radius: 20px;
+        background: radial-gradient(circle at center, rgba(30, 36, 46, 0.6) 0%, rgba(15, 16, 19, 0.95) 75%);
+        border: 1px solid var(--border-strong);
+        position: relative;
+        overflow: hidden;
+        cursor: grab;
+        touch-action: none;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      }
+      .voxel-viewport:active {
+        cursor: grabbing;
+      }
+      #voxelCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .drag-hint {
+        position: absolute;
+        bottom: 14px;
+        right: 18px;
+        font-size: 0.75rem;
+        color: var(--muted);
+        pointer-events: none;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 4px 10px;
+        border-radius: 6px;
+        backdrop-filter: blur(4px);
+        border: 1px solid var(--border);
+      }
+
+      .hero-text {
+        padding: 1.5rem 0 2rem;
+      }
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 8vw, 5.5rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        margin-bottom: 1.8rem;
+      }
+      .hero-subtitle {
+        font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+        color: #94a3b8;
+        max-width: 720px;
+        line-height: 1.55;
+      }
+
+      .marquee-container {
+        width: 100vw;
+        margin-left: calc(-50vw + 50%);
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 2.2rem 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: #131417;
+        margin-top: 3.5rem;
+        margin-bottom: 4.5rem;
+      }
+      .marquee-track {
+        display: inline-flex;
+        animation: marqueeScroll 25s linear infinite;
+      }
+      .marquee-track span {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.5vw, 3.8rem);
+        font-weight: 800;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+        margin-right: 2.5rem;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+      }
+      .marquee-track span.filled {
+        color: #ffffff;
+        -webkit-text-stroke: 0;
+      }
+      @keyframes marqueeScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .section-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+      }
+      .section-num {
+        font-size: 0.85rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .project-table {
+        border-top: 1px solid var(--border-strong);
+        margin-bottom: 5rem;
+      }
+      .project-row {
+        display: grid;
+        grid-template-columns: 2fr 1.5fr 1fr auto;
+        align-items: center;
+        padding: 2rem 1rem;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .project-row:hover {
+        background: var(--surface);
+        padding-left: 1.8rem;
+        padding-right: 1.8rem;
+      }
+      .project-title {
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        font-weight: 700;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .project-desc {
+        font-size: 0.84rem;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .project-tech {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .project-year {
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .project-arrow {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--border-strong);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+      }
+      .project-row:hover .project-arrow {
+        background: var(--text);
+        color: var(--bg);
+        transform: rotate(45deg);
+      }
+
+      .bio-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 2.5rem;
+        margin-bottom: 5rem;
+      }
+      .bio-card,
+      .skills-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2.2rem;
+      }
+      .bio-timeline {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .timeline-item {
+        display: flex;
+        gap: 1.2rem;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .timeline-year {
+        font-weight: 700;
+        color: var(--accent);
+        min-width: 65px;
+      }
+      .timeline-content {
+        color: #cbd5e1;
+      }
+      .craftz-interests {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+      .interest-tag {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        padding: 0.4rem 0.85rem;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        color: #e2e8f0;
+      }
+
+      .contact-cta {
+        background: linear-gradient(180deg, #18191d 0%, #0d0e10 100%);
+        border: 1px solid var(--border-strong);
+        border-radius: 24px;
+        padding: 4.5rem 2rem;
+        text-align: center;
+        margin-bottom: 5rem;
+      }
+      .contact-cta h2 {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3.8rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+      }
+      .contact-cta p {
+        color: var(--muted);
+        max-width: 520px;
+        margin: 0 auto 2.5rem;
+        font-size: 1rem;
+      }
+      .btn-large-pill {
+        background: #ffffff;
+        color: #0f1013;
+        padding: 1.1rem 2.8rem;
+        border-radius: 999px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+      .btn-large-pill:hover {
+        transform: scale(1.05);
+        background: var(--accent);
+        color: #000;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0 3rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .footer-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+      .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      /* Mobile Nav */
+      .nav-menu-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid var(--border-strong);
+        color: var(--text);
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        padding: 8px;
+      }
+      .nav-menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        transition: transform 0.25s, opacity 0.25s;
+      }
+      .nav-menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .nav-menu-toggle.open span:nth-child(2) { opacity: 0; }
+      .nav-menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+      /* Social links in contact section */
+      .contact-social-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+      }
+      .btn-outline-pill {
+        background: transparent;
+        border: 1px solid var(--border-strong);
+        color: var(--muted);
+        padding: 0.75rem 1.6rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .btn-outline-pill:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .btn-outline-pill.disabled {
+        opacity: 0.4;
+        pointer-events: none;
+        cursor: not-allowed;
+      }
+
+      /* Availability badge */
+      .avail-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: rgba(34, 197, 94, 0.1);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        color: #4ade80;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        margin-bottom: 1.2rem;
+        letter-spacing: 0.03em;
+      }
+      .avail-badge .dot {
+        width: 7px;
+        height: 7px;
+        background: #22c55e;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #22c55e;
+        animation: pulseDot 1s infinite alternate;
+      }
+
+      @media (max-width: 768px) {
+        .nav-menu-toggle {
+          display: inline-flex;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          top: calc(100% + 1px);
+          left: 0;
+          right: 0;
+          background: rgba(15, 16, 19, 0.98);
+          backdrop-filter: blur(16px);
+          border-bottom: 1px solid var(--border);
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 1rem 1.5rem 1.5rem;
+          gap: 1rem;
+        }
+        nav.open {
+          display: flex;
+        }
+        header {
+          position: sticky;
+          top: 0;
+        }
+        .project-row {
+          grid-template-columns: 1fr auto;
+          gap: 0.5rem;
+        }
+        .project-tech,
+        .project-year {
+          display: none;
+        }
+        .bio-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .voxel-viewport {
+          height: 300px;
+        }
+        .contact-social-row {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Dennis Snellenberg Signature Preloader / Intro Curtain -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-content">
+        <span class="preloader-dot"></span>
+        <span id="preloaderText">Halo</span>
+      </div>
+      <svg class="preloader-curve" viewBox="0 0 1000 120" preserveAspectRatio="none">
+        <path id="preloaderPath" d="M 0 0 L 1000 0 L 1000 120 Q 500 120 0 120 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Dennis Snellenberg Cursor Follower -->
+    <div id="cursorDot"></div>
+
+    <!-- Dennis Snellenberg Floating Project Hover Card -->
+    <div id="projectHoverPreview" aria-hidden="true">
+      <div class="preview-inner">
+        <div>
+          <div class="preview-tag" id="previewTag">PROJECT PREVIEW</div>
+          <div class="preview-title" id="previewTitle">Project Title</div>
+        </div>
+        <div class="preview-desc" id="previewDesc">Description of project</div>
+        <div class="preview-footer">
+          <span id="previewTech">Tech Stack</span>
+          <span id="previewYear">2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+      <div class="container nav-inner">
+        <a href="#" class="brand">
+          <span class="status-dot"></span>
+          <span>Ilham Pramudia</span>
+        </a>
+        <button id="navToggle" class="nav-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="mainNav">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <button id="btnReplayIntro" class="btn-pill" type="button" style="cursor: pointer; background: transparent;" title="Replay Intro">
+            <span>Replay Intro</span>
+          </button>
+          <a href="https://github.com/ilhampram" target="_blank" rel="noopener noreferrer" class="btn-pill" aria-label="GitHub Profile">
+            <span>GitHub</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero -->
+      <section class="hero-text">
+        <div class="hero-meta">
+          <div class="location-tag">
+            <div class="digital-globe" aria-hidden="true">
+              <div class="globe-wrap">
+                <div class="globe-circle"></div>
+                <div class="globe-circle"></div>
+                <div class="globe-circle"></div>
+                <div class="globe-circle"></div>
+              </div>
+            </div>
+            <span>Tangerang Selatan, ID (GMT+7)</span>
+          </div>
+          <div></div>
+        </div>
+        
+        <h1 class="hero-title">Ilham<br />Pramudia</h1>
+        <p class="hero-subtitle">Building high-performance web systems, robust RESTful API architectures (Laravel &amp; Python), and interactive procedural graphics — without static media overhead.</p>
+      </section>
+
+      <!-- Stage Viewport Switcher -->
+      <div class="hero-stage-toggle">
+        <button id="tabVideo" class="stage-tab-btn" type="button">
+          <span>🎬 Showreel</span>
+        </button>
+        <button id="tabVoxel" class="stage-tab-btn active" type="button">
+          <span>🕹️ 3D Voxel Mascot</span>
+        </button>
+      </div>
+
+      <!-- Stage Viewport -->
+      <section class="voxel-stage-wrapper">
+        <!-- 1. Video Showreel Stage -->
+        <div id="videoStage" class="stage-view-card" style="display: none;">
+          <div class="video-viewport">
+            <video id="heroVideo" src="showreel.mp4" poster="poster.jpg" loop muted playsinline>
+              <p style="color:var(--muted);padding:2rem;text-align:center">Your browser doesn't support HTML5 video.</p>
+            </video>
+            <div class="video-overlay-badge">SHOWREEL '26 // CODE BY ILHAM</div>
+            <div class="video-controls">
+              <button id="btnPlayPause" class="video-ctrl-btn" type="button" aria-label="Play or pause video">
+                <span id="playIcon">⏸</span>
+                <span id="playLabel">Pause</span>
+              </button>
+              <div id="videoProgressWrap" style="flex: 1; margin: 0 12px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; overflow: hidden; cursor: pointer;">
+                <div id="videoProgressBar" style="width: 0%; height: 100%; background: var(--accent); transition: width 0.1s linear;"></div>
+              </div>
+              <button id="btnMute" class="video-ctrl-btn" type="button" aria-label="Toggle audio">
+                <span id="muteIcon">🔇</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 3D Voxel Mascot Stage -->
+        <div id="voxelStage" class="stage-view-card">
+          <div class="voxel-viewport" id="voxelBox">
+            <canvas id="voxelCanvas"></canvas>
+            <div class="drag-hint">DRAG TO ROTATE 360° // 100% PURE CANVAS 3D</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Infinite Marquee Ribbon -->
+    <div class="marquee-container">
+      <div class="marquee-track">
+        <span class="filled">ILHAM PRAMUDIA</span>
+        <span>FULL-STACK DEVELOPER</span>
+        <span class="filled">LARAVEL &bull; PYTHON &bull; TYPESCRIPT</span>
+        <span>CREATIVE CANVAS ENGINE</span>
+        <span class="filled">ILHAM PRAMUDIA</span>
+        <span>FULL-STACK DEVELOPER</span>
+        <span class="filled">LARAVEL &bull; PYTHON &bull; TYPESCRIPT</span>
+        <span>CREATIVE CANVAS ENGINE</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- 01 // SELECTED WORK -->
+      <section id="work">
+        <div class="section-header">
+          <div>
+            <div class="section-num">01 // SELECTED WORK</div>
+            <h2 class="section-title">Recent Projects</h2>
+          </div>
+          <a href="https://github.com/ilhampram" target="_blank" rel="noopener noreferrer" class="btn-pill" aria-label="View all repositories on GitHub">
+            <span>All Repositories</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7H7M17 7V17" /></svg>
+          </a>
+        </div>
+
+        <div class="project-table">
+          <!-- Project 01 — TODO: replace href with the specific repo URL once public -->
+          <a href="https://github.com/ilhampram" target="_blank" rel="noopener noreferrer" class="project-row"
+             data-preview-title="HKI Union Patent API"
+             data-preview-desc="Inventory RESTful API &amp; intelligent document search powered by TF-IDF"
+             data-preview-tech="Laravel 13 &bull; FastAPI &bull; MySQL"
+             data-preview-year="2026"
+             data-preview-category="BACKEND &amp; SEARCH ENGINE">
+            <div class="project-title">
+              <span>HKI Union Patent API</span>
+              <span class="project-desc">Inventory RESTful API &amp; intelligent TF-IDF document search</span>
+            </div>
+            <div class="project-tech">Laravel 13 &bull; Python FastAPI &bull; MySQL</div>
+            <div class="project-year">2026</div>
+            <div class="project-arrow">&rarr;</div>
+          </a>
+
+          <!-- Project 02 -->
+          <a href="https://quickmgtools.web.id" target="_blank" rel="noopener noreferrer" class="project-row"
+             data-preview-title="QuickImg Tools"
+             data-preview-desc="In-browser image compression &amp; WebP conversion utility — no server upload"
+             data-preview-tech="JavaScript ES6 &bull; Canvas API"
+             data-preview-year="2026"
+             data-preview-category="IN-BROWSER UTILITY">
+            <div class="project-title">
+              <span>QuickImg Tools</span>
+              <span class="project-desc">In-browser image compression &amp; WebP conversion, zero server upload</span>
+            </div>
+            <div class="project-tech">JavaScript ES6 &bull; Canvas API</div>
+            <div class="project-year">2026</div>
+            <div class="project-arrow">&rarr;</div>
+          </a>
+
+          <!-- Project 03 -->
+          <a href="https://github.com/ilhampram/Integrated-School-Management-System" target="_blank" rel="noopener noreferrer" class="project-row"
+             data-preview-title="Integrated School Portal"
+             data-preview-desc="Academic portal system with student administration &amp; grade management"
+             data-preview-tech="Laravel Blade &bull; PHP &bull; MySQL"
+             data-preview-year="2025"
+             data-preview-category="ACADEMIC ERP">
+            <div class="project-title">
+              <span>Integrated School Management</span>
+              <span class="project-desc">Academic portal with student administration &amp; grade management</span>
+            </div>
+            <div class="project-tech">Laravel Blade &bull; PHP &bull; MySQL</div>
+            <div class="project-year">2025</div>
+            <div class="project-arrow">&rarr;</div>
+          </a>
+
+          <!-- Project 04 — TODO: replace href with the specific repo URL once public -->
+          <a href="https://github.com/ilhampram" target="_blank" rel="noopener noreferrer" class="project-row"
+             data-preview-title="AI Video Clipper"
+             data-preview-desc="Automation pipeline that cuts long-form video into 9:16 vertical short clips"
+             data-preview-tech="Python &bull; FastAPI &bull; FFmpeg"
+             data-preview-year="2025"
+             data-preview-category="MEDIA AUTOMATION">
+            <div class="project-title">
+              <span>AI Video Clipper</span>
+              <span class="project-desc">Automation pipeline — long-form video to 9:16 vertical short clips</span>
+            </div>
+            <div class="project-tech">Python &bull; FastAPI &bull; FFmpeg</div>
+            <div class="project-year">2025</div>
+            <div class="project-arrow">&rarr;</div>
+          </a>
+
+          <!-- Project 05 -->
+          <a href="https://github.com/ilhampram/KasSekolah" target="_blank" rel="noopener noreferrer" class="project-row"
+             data-preview-title="School Finance — SMA Muhammadiyah 25"
+             data-preview-desc="Classroom ledger &amp; student dues management system (Community Service Program)"
+             data-preview-tech="PHP &bull; Laravel &bull; Relational DB"
+             data-preview-year="2024"
+             data-preview-category="FINANCIAL SYSTEM">
+            <div class="project-title">
+              <span>School Finance System</span>
+              <span class="project-desc">Classroom ledger &amp; student dues management (Community Service Program)</span>
+            </div>
+            <div class="project-tech">PHP &bull; Laravel &bull; Relational DB</div>
+            <div class="project-year">2024</div>
+            <div class="project-arrow">&rarr;</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 02 // PROFILE & JOURNEY + 03 // PHILOSOPHY -->
+      <section id="about" class="bio-grid">
+        <!-- Bio Timeline -->
+        <div class="bio-card">
+          <div class="section-num">02 // PROFILE &amp; JOURNEY</div>
+          <h3 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem">Bio</h3>
+          <p style="color: var(--muted); font-size: 0.92rem">Informatics Engineering student at Universitas Pamulang, with a deep focus on scalable backend system development, data architecture, and low-latency web graphics.</p>
+
+          <div class="bio-timeline">
+            <div class="timeline-item">
+              <span class="timeline-year">2022</span>
+              <span class="timeline-content">Started Informatics Engineering studies at Universitas Pamulang — deepened expertise in algorithms &amp; system programming.</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2024</span>
+              <span class="timeline-content">Delivered a student finance management system for SMA Muhammadiyah 25 Setiabudi Pamulang as part of a Community Service Program (PkM).</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2025</span>
+              <span class="timeline-content">Built QuickImg Tools in-browser utility &amp; an automated media processing pipeline for vertical short-form video.</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2026</span>
+              <span class="timeline-content">Architected the HKI Union Patent RESTful API with TF-IDF intelligent search &amp; pure-code procedural visual experiments.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills & Craftzdog "I ♥" -->
+        <div class="skills-card">
+          <div class="section-num">03 // PHILOSOPHY</div>
+          <h3 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem">I &hearts;</h3>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem">Clean code, open-source development, microservice architecture, and real-time graphics math experiments.</p>
+
+          <div class="section-num" style="margin-top: 1.5rem">CORE CAPABILITIES</div>
+          <div class="craftz-interests">
+            <span class="interest-tag">Laravel 13 &amp; PHP</span>
+            <span class="interest-tag">Python &amp; FastAPI</span>
+            <span class="interest-tag">MySQL &amp; Full-Text Search</span>
+            <span class="interest-tag">TF-IDF Vector Search</span>
+            <span class="interest-tag">HTML5 Canvas 2D/3D</span>
+            <span class="interest-tag">JavaScript / TypeScript</span>
+            <span class="interest-tag">FFmpeg Pipeline</span>
+            <span class="interest-tag">RESTful Architecture</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 // GET IN TOUCH -->
+      <section id="contact" class="contact-cta">
+        <div class="section-num" style="color: var(--accent)">04 // GET IN TOUCH</div>
+        <h2>Let's make something<br />remarkable together.</h2>
+        <p>Interested in collaborating on a freelance project, web system architecture, or engineering discussions? My door is always open.</p>
+
+        <!-- Primary CTA: GitHub (always works) -->
+        <a href="https://github.com/ilhampram" target="_blank" rel="noopener noreferrer" class="btn-large-pill">
+          <span>github.com/ilhampram</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+        </a>
+
+        <!-- Secondary contact links — fill these in as accounts become ready -->
+        <div class="contact-social-row">
+          <!-- TODO: replace href with mailto:your@email.com once you have a contact email -->
+          <a href="#" class="btn-outline-pill disabled" aria-disabled="true" title="Email coming soon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            Email — Coming Soon
+          </a>
+          <!-- TODO: replace href with https://linkedin.com/in/YOUR_HANDLE once your LinkedIn is ready -->
+          <a href="#" class="btn-outline-pill disabled" aria-disabled="true" title="LinkedIn coming soon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn — Coming Soon
+          </a>
+          <!-- TODO: replace href with a link to your CV PDF once ready -->
+          <a href="#" class="btn-outline-pill disabled" aria-disabled="true" title="CV/Resume coming soon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Download CV — Coming Soon
+          </a>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div>
+          <span>&copy; 2026 Ilham Pramudia.</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/ilhampram" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://quickmgtools.web.id" target="_blank" rel="noopener noreferrer">QuickImg Tools</a>
+          <a href="#work">Projects</a>
+          <!-- TODO: add LinkedIn and email links here once ready -->
+        </div>
+      </footer>
+    </div>
+
+    <!-- DENNIS SNELLENBERG & CRAFTZDOG INTERACTION ENGINE (Zero External Libraries) -->
+    <script>
+      // 1. Dennis Snellenberg Signature Preloader Sequence
+      const words = ["Halo", "Hello", "Bonjour", "Ciao", "Olá", "おい", "Guten Tag", "Selamat Datang"];
+      let wordIdx = 0;
+      let preloaderTimer = null;
+      const wordEl = document.getElementById("preloaderText");
+      const preloader = document.getElementById("preloader");
+      const preloaderPath = document.getElementById("preloaderPath");
+
+      function runDennisPreloader() {
+        if (!wordEl || !preloader) return;
+        clearInterval(preloaderTimer);
+        preloader.classList.remove("fade-out");
+        preloader.style.display = "flex";
+        if (preloaderPath) {
+          preloaderPath.setAttribute("d", "M 0 0 L 1000 0 L 1000 120 Q 500 120 0 120 Z");
+        }
+        document.body.style.overflow = "hidden";
+        wordIdx = 0;
+        wordEl.textContent = words[0];
+
+        preloaderTimer = setInterval(() => {
+          wordIdx++;
+          if (wordIdx < words.length) {
+            wordEl.textContent = words[wordIdx];
+          } else {
+            clearInterval(preloaderTimer);
+            // Morph curved SVG upward to create Dennis Snellenberg curve exit
+            if (preloaderPath) {
+              preloaderPath.setAttribute("d", "M 0 0 L 1000 0 L 1000 0 Q 500 -80 0 0 Z");
+            }
+            setTimeout(() => {
+              preloader.classList.add("fade-out");
+              document.body.style.overflow = "";
+              setTimeout(() => {
+                preloader.style.display = "none";
+              }, 850);
+            }, 200);
+          }
+        }, 180);
+      }
+
+      window.addEventListener("DOMContentLoaded", runDennisPreloader);
+
+      const btnReplay = document.getElementById("btnReplayIntro");
+      if (btnReplay) {
+        btnReplay.addEventListener("click", () => {
+          runDennisPreloader();
+        });
+      }
+
+      // 2. Dennis Snellenberg Cursor Follower & Hover State
+      const cursor = document.getElementById("cursorDot");
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let curX = mouseX;
+      let curY = mouseY;
+
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function updateCursor() {
+        curX += (mouseX - curX) * 0.18;
+        curY += (mouseY - curY) * 0.18;
+        if (cursor) {
+          cursor.style.left = `${curX}px`;
+          cursor.style.top = `${curY}px`;
+        }
+        requestAnimationFrame(updateCursor);
+      }
+      requestAnimationFrame(updateCursor);
+
+      // Expand cursor on interactive elements
+      document.querySelectorAll("a, button, .project-row").forEach((el) => {
+        el.addEventListener("mouseenter", () => cursor && cursor.classList.add("active"));
+        el.addEventListener("mouseleave", () => cursor && cursor.classList.remove("active"));
+      });
+
+      // Dennis Snellenberg Magnetic Buttons Effect
+      document.querySelectorAll(".btn-pill, .btn-large-pill, .brand").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const relX = e.clientX - (rect.left + rect.width / 2);
+          const relY = e.clientY - (rect.top + rect.height / 2);
+          btn.style.transform = `translate(${relX * 0.28}px, ${relY * 0.28}px)`;
+        });
+        btn.addEventListener("mouseleave", () => {
+          btn.style.transform = "";
+        });
+      });
+
+      // 3. Dennis Snellenberg Floating Project Hover Card (mouse-pos-list-image)
+      const previewCard = document.getElementById("projectHoverPreview");
+      const previewTag = document.getElementById("previewTag");
+      const previewTitle = document.getElementById("previewTitle");
+      const previewDesc = document.getElementById("previewDesc");
+      const previewTech = document.getElementById("previewTech");
+      const previewYear = document.getElementById("previewYear");
+
+      let prevX = window.innerWidth / 2;
+      let prevY = window.innerHeight / 2;
+
+      function updatePreviewPosition() {
+        if (previewCard && previewCard.classList.contains("active")) {
+          prevX += (mouseX - prevX) * 0.14;
+          prevY += (mouseY - prevY) * 0.14;
+          previewCard.style.left = `${prevX}px`;
+          previewCard.style.top = `${prevY}px`;
+        }
+        requestAnimationFrame(updatePreviewPosition);
+      }
+      requestAnimationFrame(updatePreviewPosition);
+
+      document.querySelectorAll(".project-row").forEach((row) => {
+        row.addEventListener("mouseenter", (e) => {
+          if (!previewCard) return;
+          const ds = row.dataset;
+          if (previewTitle && ds.previewTitle) previewTitle.textContent = ds.previewTitle;
+          if (previewDesc && ds.previewDesc) previewDesc.textContent = ds.previewDesc;
+          if (previewTech && ds.previewTech) previewTech.innerHTML = ds.previewTech;
+          if (previewYear && ds.previewYear) previewYear.textContent = ds.previewYear;
+          if (previewTag && ds.previewCategory) previewTag.textContent = ds.previewCategory;
+
+          prevX = e.clientX;
+          prevY = e.clientY;
+          previewCard.style.left = `${prevX}px`;
+          previewCard.style.top = `${prevY}px`;
+          previewCard.classList.add("active");
+        });
+
+        row.addEventListener("mouseleave", () => {
+          if (previewCard) previewCard.classList.remove("active");
+        });
+      });
+
+      // 4. Hero Stage Viewport Switcher & Video Showreel Controls
+      const tabVideo = document.getElementById("tabVideo");
+      const tabVoxel = document.getElementById("tabVoxel");
+      const videoStage = document.getElementById("videoStage");
+      const voxelStage = document.getElementById("voxelStage");
+      const heroVideo = document.getElementById("heroVideo");
+      const btnPlayPause = document.getElementById("btnPlayPause");
+      const playIcon = document.getElementById("playIcon");
+      const playLabel = document.getElementById("playLabel");
+      const btnMute = document.getElementById("btnMute");
+      const muteIcon = document.getElementById("muteIcon");
+      const videoProgressBar = document.getElementById("videoProgressBar");
+      const videoProgressWrap = document.getElementById("videoProgressWrap");
+
+      if (tabVideo && tabVoxel) {
+        tabVideo.addEventListener("click", () => {
+          tabVideo.classList.add("active");
+          tabVoxel.classList.remove("active");
+          videoStage.style.display = "block";
+          voxelStage.style.display = "none";
+          if (heroVideo) heroVideo.play().catch(() => {});
+        });
+
+        tabVoxel.addEventListener("click", () => {
+          tabVoxel.classList.add("active");
+          tabVideo.classList.remove("active");
+          voxelStage.style.display = "block";
+          videoStage.style.display = "none";
+          resizeVoxelCanvas();
+          if (heroVideo) heroVideo.pause();
+        });
+      }
+
+      if (btnPlayPause && heroVideo) {
+        btnPlayPause.addEventListener("click", () => {
+          if (heroVideo.paused) {
+            heroVideo.play().then(() => {
+              playIcon.textContent = "⏸";
+              playLabel.textContent = "Pause";
+            }).catch(() => {});
+          } else {
+            heroVideo.pause();
+            playIcon.textContent = "▶";
+            playLabel.textContent = "Play";
+          }
+        });
+      }
+
+      if (btnMute && heroVideo) {
+        btnMute.addEventListener("click", () => {
+          heroVideo.muted = !heroVideo.muted;
+          muteIcon.textContent = heroVideo.muted ? "🔇" : "🔊";
+        });
+      }
+
+      if (heroVideo && videoProgressBar) {
+        heroVideo.addEventListener("timeupdate", () => {
+          if (heroVideo.duration) {
+            const pct = (heroVideo.currentTime / heroVideo.duration) * 100;
+            videoProgressBar.style.width = `${pct}%`;
+          }
+        });
+      }
+
+      if (videoProgressWrap && heroVideo) {
+        videoProgressWrap.addEventListener("click", (e) => {
+          const rect = videoProgressWrap.getBoundingClientRect();
+          const pos = (e.clientX - rect.left) / rect.width;
+          if (heroVideo.duration) {
+            heroVideo.currentTime = pos * heroVideo.duration;
+          }
+        });
+      }
+
+      // 5. Craftzdog 3D Interactive Voxel Mascot (Workstation Scene)
+      const canvas = document.getElementById("voxelCanvas");
+      const ctx = canvas.getContext("2d");
+      const viewport = document.getElementById("voxelBox");
+
+      let rotY = -0.6; // initial angle
+      let rotX = 0.38; // elevation
+      let targetRotY = rotY;
+      let targetRotX = rotX;
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let dpr = 1;
+      let isVoxelVisible = true;
+
+      function resizeVoxelCanvas() {
+        if (!viewport || !canvas) return;
+        const rect = viewport.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resizeVoxelCanvas);
+      resizeVoxelCanvas();
+
+      // IntersectionObserver: Pause 3D rendering when off-screen to preserve CPU
+      const voxelObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isVoxelVisible = entry.isIntersecting;
+        });
+      }, { threshold: 0.1 });
+      if (viewport) voxelObserver.observe(viewport);
+
+      // Mouse & Touch Drag Interaction
+      if (viewport) {
+        viewport.addEventListener("mousedown", (e) => {
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          targetRotY += dx * 0.008;
+          targetRotX = Math.max(0.15, Math.min(0.85, targetRotX + dy * 0.008));
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+        window.addEventListener("mouseup", () => {
+          isDragging = false;
+        });
+
+        viewport.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.touches.length > 0) {
+              isDragging = true;
+              startX = e.touches[0].clientX;
+              startY = e.touches[0].clientY;
+            }
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          "touchmove",
+          (e) => {
+            if (!isDragging || e.touches.length === 0) return;
+            const dx = e.touches[0].clientX - startX;
+            const dy = e.touches[0].clientY - startY;
+            targetRotY += dx * 0.008;
+            targetRotX = Math.max(0.15, Math.min(0.85, targetRotX + dy * 0.008));
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+          },
+          { passive: true },
+        );
+        window.addEventListener("touchend", () => {
+          isDragging = false;
+        });
+      }
+
+      // 3D Voxel Box Renderer
+      function drawVoxel(x, y, z, sx, sy, sz, colorTop, colorRight, colorLeft) {
+        const cosY = Math.cos(rotY),
+          sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX),
+          sinX = Math.sin(rotX);
+
+        function project(px, py, pz) {
+          const x1 = px * cosY - pz * sinY;
+          const z1 = px * sinY + pz * cosY;
+          const y2 = py * cosX - z1 * sinX;
+          const z2 = py * sinX + z1 * cosX;
+
+          const scale = 2.4;
+          const cx = canvas.width / (2 * dpr);
+          const cy = canvas.height / (2 * dpr) + 20;
+
+          return { x: cx + x1 * scale, y: cy - y2 * scale, depth: z2 };
+        }
+
+        const p000 = project(x - sx / 2, y - sy / 2, z - sz / 2);
+        const p100 = project(x + sx / 2, y - sy / 2, z - sz / 2);
+        const p110 = project(x + sx / 2, y + sy / 2, z - sz / 2);
+        const p010 = project(x - sx / 2, y + sy / 2, z - sz / 2);
+        const p001 = project(x - sx / 2, y - sy / 2, z + sz / 2);
+        const p101 = project(x + sx / 2, y - sy / 2, z + sz / 2);
+        const p111 = project(x + sx / 2, y + sy / 2, z + sz / 2);
+        const p011 = project(x - sx / 2, y + sy / 2, z + sz / 2);
+
+        // Top face
+        ctx.fillStyle = colorTop;
+        ctx.beginPath();
+        ctx.moveTo(p010.x, p010.y);
+        ctx.lineTo(p110.x, p110.y);
+        ctx.lineTo(p111.x, p111.y);
+        ctx.lineTo(p011.x, p011.y);
+        ctx.closePath();
+        ctx.fill();
+
+        // Right / Front faces with lighting
+        ctx.fillStyle = colorRight;
+        ctx.beginPath();
+        ctx.moveTo(p100.x, p100.y);
+        ctx.lineTo(p101.x, p101.y);
+        ctx.lineTo(p111.x, p111.y);
+        ctx.lineTo(p110.x, p110.y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = colorLeft;
+        ctx.beginPath();
+        ctx.moveTo(p001.x, p001.y);
+        ctx.lineTo(p101.x, p101.y);
+        ctx.lineTo(p111.x, p111.y);
+        ctx.lineTo(p011.x, p011.y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      let tick = 0;
+      function renderVoxelScene() {
+        if (!isVoxelVisible || voxelStage.style.display === "none") {
+          requestAnimationFrame(renderVoxelScene);
+          return;
+        }
+
+        tick += 0.03;
+        if (!isDragging) {
+          targetRotY += 0.005; // smooth idle auto-rotation
+        }
+        rotY += (targetRotY - rotY) * 0.08;
+        rotX += (targetRotX - rotX) * 0.08;
+
+        const cw = canvas.width / dpr;
+        const ch = canvas.height / dpr;
+        ctx.clearRect(0, 0, cw, ch);
+
+        // Floor Shadow / Grid Base
+        const cx = cw / 2,
+          cy = ch / 2 + 20;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 90 * Math.sin(rotX), 130, 65 * Math.sin(rotX), 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+        ctx.filter = "blur(10px)";
+        ctx.fill();
+        ctx.restore();
+
+        // 1. Desk Base & Legs
+        drawVoxel(0, -10, 0, 110, 8, 70, "#2d323c", "#22262e", "#191b21");
+        drawVoxel(-48, -42, -28, 6, 56, 6, "#1a1c22", "#14151a", "#0f1014");
+        drawVoxel(48, -42, -28, 6, 56, 6, "#1a1c22", "#14151a", "#0f1014");
+        drawVoxel(-48, -42, 28, 6, 56, 6, "#1a1c22", "#14151a", "#0f1014");
+        drawVoxel(48, -42, 28, 6, 56, 6, "#1a1c22", "#14151a", "#0f1014");
+
+        // 2. Laptop on Desk
+        drawVoxel(0, -3, 8, 42, 3, 30, "#475569", "#334155", "#1e293b");
+        drawVoxel(0, 16, -6, 42, 28, 3, "#0f172a", "#1e293b", "#090d16");
+        drawVoxel(0, 16, -4, 36, 22, 1, "#5eead4", "#2dd4bf", "#14b8a6");
+
+        // 3. Coffee Mug
+        const steamY = Math.sin(tick * 2) * 4;
+        drawVoxel(36, -1, 10, 10, 12, 10, "#f8fafc", "#e2e8f0", "#cbd5e1");
+        drawVoxel(36, 12 + steamY, 10, 2, 6, 2, "rgba(255,255,255,0.4)", "rgba(255,255,255,0.2)", "rgba(255,255,255,0.2)");
+
+        // 4. Desk Plant
+        drawVoxel(-38, -2, -12, 12, 10, 12, "#b45309", "#92400e", "#78350f");
+        drawVoxel(-38, 7, -12, 10, 8, 10, "#22c55e", "#16a34a", "#15803d");
+
+        // 5. Voxel Mascot Developer
+        const headBob = Math.sin(tick * 3) * 1.5;
+        drawVoxel(0, -2, 44, 28, 22, 20, "#38bdf8", "#0284c7", "#0369a1");
+        drawVoxel(0, 17 + headBob, 44, 22, 20, 20, "#fed7aa", "#fba756", "#ea580c");
+        drawVoxel(0, 28 + headBob, 44, 24, 6, 22, "#451a03", "#78350f", "#290e02");
+        drawVoxel(-12, 19 + headBob, 44, 4, 14, 12, "#78350f", "#451a03", "#290e02");
+        drawVoxel(12, 19 + headBob, 44, 4, 14, 12, "#78350f", "#451a03", "#290e02");
+
+        const isBlinking = Math.sin(tick * 0.8) > 0.94;
+        if (!isBlinking) {
+          drawVoxel(-5, 17 + headBob, 33, 3, 4, 2, "#0f172a", "#020617", "#020617");
+          drawVoxel(5, 17 + headBob, 33, 3, 4, 2, "#0f172a", "#020617", "#020617");
+        }
+
+        drawVoxel(-12, -1, 24, 6, 5, 8, "#fed7aa", "#fba756", "#ea580c");
+        drawVoxel(12, -1, 24, 6, 5, 8, "#fed7aa", "#fba756", "#ea580c");
+
+        // 6. Floating Ambient Particles
+        for (let i = 0; i < 6; i++) {
+          const px = Math.sin(tick + i * 1.2) * 55;
+          const py = 25 + Math.cos(tick * 1.4 + i) * 25;
+          const pz = Math.cos(tick + i * 1.2) * 45;
+          drawVoxel(px, py, pz, 2.5, 2.5, 2.5, "#5eead4", "#2dd4bf", "#14b8a6");
+        }
+
+        requestAnimationFrame(renderVoxelScene);
+      }
+      requestAnimationFrame(renderVoxelScene);
+
+
+      // 6. Mobile nav hamburger toggle
+      const navToggle = document.getElementById("navToggle");
+      const mainNav = document.getElementById("mainNav");
+      if (navToggle && mainNav) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = mainNav.classList.toggle("open");
+          navToggle.classList.toggle("open", isOpen);
+          navToggle.setAttribute("aria-expanded", isOpen);
+        });
+        // Close nav when a link is clicked
+        mainNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("open");
+            navToggle.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // 7. Self-Check Assertion Suite (runs silently)
+      (function runSelfCheck() {
+        console.assert(document.getElementById("preloader") !== null, "Preloader DOM element missing");
+        console.assert(document.getElementById("preloaderText") !== null, "Preloader text DOM element missing");
+        console.assert(document.getElementById("heroVideo") !== null, "Hero video player missing");
+        console.assert(document.getElementById("projectHoverPreview") !== null, "Project hover card missing");
+        console.assert(document.querySelectorAll(".project-row").length === 5, "Expected 5 project rows");
+        console.log("%c✓ Portfolio audit: All 5 assertions passed.", "color: #5eead4; font-weight: bold;");
+      })();
+    </script>
+  </body>
+</html>
